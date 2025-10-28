@@ -1,0 +1,26 @@
+# Step 2: Read the input number
+N = int(input("Enter a number between 1 and 25000: "))
+
+# Step 3: Convert to string to iterate digits
+num_str = str(N)
+
+# Step 4: Create dictionary to count digits
+digit_count = {}
+
+# Step 5: Count frequency of each digit
+for digit in num_str:
+    if digit in digit_count:
+        digit_count[digit] += 1
+    else:
+        digit_count[digit] = 1
+
+# Step 6: Initialize counter for non-repeated digits
+non_repeated_count = 0
+
+# Step 7: Count digits that occur only once
+for count in digit_count.values():
+    if count == 1:
+        non_repeated_count += 1
+
+# Step 8: Display the result
+print("Count of non-repeated digits:", non_repeated_count)
